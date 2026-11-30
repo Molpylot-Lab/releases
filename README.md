@@ -119,16 +119,22 @@ molpylot --show-license          # read the license, then accept it once:
 molpylot --accept-license
 ```
 
+Molpylot itself needs nothing more, also on compute nodes whose driver is older than its CUDA 12.9 (data-centre GPUs).
+OpenFE, for the FEP campaigns, has CUDA builds of its own: add it on the login node with
+`molpylot components add openfe --gpu <X.Y>`, where X.Y is the `CUDA Version` that `nvidia-smi` shows on a compute
+node. A driver older than CUDA 12.9 then gets NVIDIA's forward-compatibility package in the OpenFE environment (the
+same command adds it to an OpenFE installed without it).
+
 The first start of the window asks you to accept the license. `--uninstall-launcher`, then deleting the folder,
 uninstalls a version.
 
 ## Then, inside Molpylot
 
-- **Help → Components…** installs the optional components: AmberTools, OpenFE and the GPU quantum chemistry.
-  `molpylot components` does the same from the command line. On Windows, AmberTools and OpenFE go inside WSL,
-  Windows' own Linux (`wsl --install -d Ubuntu-24.04` in PowerShell, then restart Windows). The Windows package has
-  neither docking (AutoDock Vina) nor the GPU quantum chemistry: the Linux package docks and adds the GPU quantum
-  chemistry from its own *Help → Components…*, and it runs inside WSL too.
+- **Help → Components…** installs the optional components: AmberTools, OpenFE, the GPU quantum chemistry and, on
+  Windows, AutoDock Vina. `molpylot components` does the same from the command line. On Windows, AmberTools, OpenFE
+  and AutoDock Vina (docking: it has no Windows build) go inside WSL, Windows' own Linux
+  (`wsl --install -d Ubuntu-24.04` in PowerShell, then restart Windows). The Windows package has no GPU quantum
+  chemistry: the Linux package adds it from its own *Help → Components…*, and it runs inside WSL too.
 - **Help → User manual** (F1) opens the manual, with the tutorials and the reference of every tool.
 - **MCP server.** Right-click *MCP: off* in the status bar → *Start MCP server (local HTTP)*. In the same menu,
   *Client configuration…* gives the token, and *Copy command* copies the Claude Code command. Other clients are in
