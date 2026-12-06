@@ -131,10 +131,10 @@ uninstalls a version.
 ## Then, inside Molpylot
 
 - **Help → Components…** installs the optional components: AmberTools, OpenFE, the GPU quantum chemistry and, on
-  Windows, AutoDock Vina. `molpylot components` does the same from the command line. On Windows, AmberTools, OpenFE
-  and AutoDock Vina (docking: it has no Windows build) go inside WSL, Windows' own Linux
-  (`wsl --install -d Ubuntu-24.04` in PowerShell, then restart Windows). The Windows package has no GPU quantum
-  chemistry: the Linux package adds it from its own *Help → Components…*, and it runs inside WSL too.
+  Windows, AutoDock Vina. `molpylot components` does the same from the command line. On Windows, AmberTools, OpenFE,
+  AutoDock Vina (docking) and the GPU quantum chemistry (these two have no Windows build) go inside WSL, Windows'
+  own Linux (`wsl --install -d Ubuntu-24.04` in PowerShell, then restart Windows); the QM calculations run there
+  when WSL sees an NVIDIA GPU.
 - **Help → User manual** (F1) opens the manual, with the tutorials and the reference of every tool.
 - **MCP server.** Right-click *MCP: off* in the status bar → *Start MCP server (local HTTP)*. In the same menu,
   *Client configuration…* gives the token, and *Copy command* copies the Claude Code command. Other clients are in
